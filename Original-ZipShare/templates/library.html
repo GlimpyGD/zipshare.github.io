@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}My Library{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">YOUR CREATIONS</div><h1>My <span class="gradient-text">library.</span></h1><p>Manage your uploads and check their moderation status.</p></div>
+<div class="library-list">{% for item in items %}<article class="library-item"><div><strong>{{ item['title'] }}</strong><p>{{ item['original_zip_name'] }} · {{ (item['size_bytes']/1024/1024)|round(2) }} MB · {{ item['created_at'] }}</p><span class="status {{ item['status'] }}">{{ item['status']|upper }}</span><small>{{ item['scan_note'] }}</small></div><form method="POST" action="{{ url_for('delete_upload', upload_id=item['id']) }}" onsubmit="return confirm('Delete this upload?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button danger small">Delete</button></form></article>{% else %}<div class="empty-state"><div>📁</div><h3>Your library is empty</h3><a class="button primary" href="{{ url_for('upload') }}">Upload your first file</a></div>{% endfor %}</div>
+{% endblock %}

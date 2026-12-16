@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}User Management{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+  <div class="eyebrow">ZIPSHARE OWNER CONTROL</div>
+  <h1>User <span class="gradient-text">Management.</span></h1>
+  <p>Review accounts and manage community permissions.</p>
+</div>
+
+<div class="library-list">
+{% for user in users %}
+<article class="library-item">
+  <div>
+    <strong>@{{ user['username'] }}</strong>
+    <p>Account ID: {{ user['id'] }}</p>
+    <span class="status">{{ user['account_status']|upper }}</span>
+
+    {% if user['is_owner'] %}
+      <p>Protected owner administrator</p>
+    {% elif user['is_admin'] %}
+      <p>Administrator</p>
+    {% endif %}
+
+    {% if user['reason'] %}
+      <small>{{ user['reason'] }}</small>
+    {% endif %}
+  </div>
+
+  <div class="admin-actions">
+    <a class="button ghost small"
+       href="{{ url_for('creator', username=user['username']) }}">
+       Profile
+    </a>
+    <a class="button ghost small"
+       href="{{ url_for('account_moderation_history', user_id=user['id']) }}">
+       History
+    </a>
+  </div>
+
+  {% if not user['is_owner'] and user['id'] != session.get('user_id') %}
+  <form method="POST"
+        action="{{ url_for('account_moderation_action', user_id=user['id']) }}"
+        onsubmit="return confirm('Apply this action to @{{ user['username'] }}?')">
+
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <label>Moderation action</label>
+    <select name="action">
+      <option value="warn">Warning</option>
+      <option value="suspend">Suspend</option>
+      <option value="ban">Ban</option>
+      <option value="delete">Disable account</option>
+      {% if is_owner_admin() %}
+      <option value="promote">Grant administrator</option>
+      <option value="revoke_admin">Revoke administrator</option>
+      {% endif %}
+      <option value="unban">Remove ban</option>
+      <option value="unsuspend">Remove suspension</option>
+    </select>
+
+    <label>Duration</label>
+    <select name="duration">
+      <option value="1h">1 hour</option>
+      <option value="1d">1 day</option>
+      <option value="7d" selected>7 days</option>
+      <option value="30d">30 days</option>
+      <option value="90d">90 days</option>
+      <option value="permanent">Permanent</option>
+    </select>
+
+    <label>Reason</label>
+    <input name="reason" maxlength="300"
+           placeholder="Reason for action">
+
+    <button class="button danger small" type="submit">
+      Apply
+    </button>
+  </form>
+  {% endif %}
+</article>
+{% else %}
+<p>No accounts found.</p>
+{% endfor %}
+</div>
+
+{% endblock %}

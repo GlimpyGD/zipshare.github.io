@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Projects | ZipShare{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">COMMUNITY CREATIONS</div>
+  <h1>ZipShare <span class="gradient-text">Projects.</span></h1>
+  <p>Discover projects shared by the community.</p>
+  {% if session.get('user_id') and not session.get('is_guest') %}
+  <a class="button primary" href="{{ url_for('new_project') }}">Create a project</a>
+  {% endif %}
+</div>
+
+<div class="form-card wide">
+  {% if items %}
+    {% for item in items %}
+      <article class="project-item" id="project-{{ item['id'] }}">
+        <h2>{{ item['title'] }}</h2>
+        <p>{{ item['description'] or 'No description provided.' }}</p>
+        <p class="subtle">
+          By <a href="{{ url_for('creator', username=item['username']) }}">{{ item['username'] }}</a>
+          · {{ item['created_at'] }}
+        </p>
+        <p class="subtle">{{ item['size_bytes'] }} bytes · ZIP project</p>
+        <a class="button primary" href="{{ url_for('download', upload_id=item['id']) }}">Download project</a>
+        {% if session.get('user_id') and not session.get('is_guest') %}
+        <form method="POST" action="{{ url_for('report', upload_id=item['id']) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="reason" value="Project ownership or copying concern">
+          <button class="button" type="submit">Report project</button>
+        </form>
+        {% endif %}
+      
+        <!-- ZIPSHARE_PROJECT_COMMENTS_V1 -->
+        <section class="project-comments">
+          {% set project_comments = zipshare_project_comments(item['id']) %}
+          <h3>Comments ({{ project_comments|length }})</h3>
+
+          {% if session.get('user_id') and not session.get('is_guest') %}
+          <form method="POST"
+                action="{{ url_for('zipshare_add_project_comment', upload_id=item['id']) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <textarea name="comment" maxlength="1000" required
+                      placeholder="Write a comment..."
+                      rows="3"></textarea>
+            <button class="button primary" type="submit">Post comment</button>
+          </form>
+          {% else %}
+          <p class="subtle">Log in with a registered account to comment.</p>
+          {% endif %}
+
+          {% for comment in project_comments %}
+          <div class="project-comment">
+            <p><strong>{{ comment['username'] }}</strong></p>
+            <p>{{ comment['comment'] }}</p>
+            <p class="subtle">{{ comment['created_at'] }}</p>
+          </div>
+          {% else %}
+          <p class="subtle">No comments yet. Start the conversation!</p>
+          {% endfor %}
+        </section>
+
+        </article>
+      <hr>
+    {% endfor %}
+  {% else %}
+    <p>No approved projects yet. Be the first to share one!</p>
+  {% endif %}
+</div>
+{% endblock %}

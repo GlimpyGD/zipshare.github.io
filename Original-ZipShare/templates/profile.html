@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ACCOUNT SETTINGS</div><h1>Your <span class="gradient-text">profile.</span></h1></div>
+<div class="form-card wide"><p class="profile-name">👤 @{{ user['username'] }}</p><form method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>Short bio</label><textarea name="bio" maxlength="160" rows="4" placeholder="Tell the community a little about your creations…">{{ user['bio'] }}</textarea><button class="button primary full">Save profile</button></form><a class="button ghost full spaced" href="{{ url_for('creator', username=user['username']) }}">View public creator page</a></div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE CREATOR COMMUNITY</div>
+    <h1>Find your next<br><span class="gradient-text">favorite creation.</span></h1>
+    <p>Discover games, projects, tools and creative files shared by the community.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('upload') if session.get('user_id') else url_for('auth') }}">＋ Share something</a><a class="button ghost" href="#discover">Explore uploads ↓</a></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">📦</div><span class="float-tag tag-one">GAMES</span><span class="float-tag tag-two">CREATIONS</span><span class="float-tag tag-three">COMMUNITY</span></div>
+</section>
+<section id="discover" class="section-head"><div><div class="eyebrow">COMMUNITY LIBRARY</div><h2>Explore uploads</h2></div><span class="subtle">{{ items|length }} published</span></section>
+<form class="searchbar" method="GET" action="{{ url_for('index') }}"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search games, creators and files…"><button class="button primary">Search</button></form>
+<div class="category-row">{% for cat in categories %}<a class="category {% if category == cat %}active{% endif %}" href="{{ url_for('index', category=cat, q=q) }}">{{ cat }}</a>{% endfor %}</div>
+{% if items %}
+<div class="upload-grid">
+{% for item in items %}
+  <article class="upload-card">
+    <div class="thumb-wrap"><img src="{{ url_for('thumbs', filename=item['thumb_filename']) }}" alt="Thumbnail for {{ item['title'] }}"><span class="file-pill">{{ item['file_kind']|upper }}</span>{% if item['featured'] %}<span class="featured-pill">★ FEATURED</span>{% endif %}</div>
+    <div class="upload-content"><div class="card-category">{{ item['category'] }}</div><h3>{{ item['title'] }}</h3><p class="description">{{ item['description'] or 'No description provided.' }}</p>
+      <div class="creator-line"><a href="{{ url_for('creator', username=item['username']) }}">@{{ item['username'] }}</a><span>·</span><span>{{ item['downloads'] }} downloads</span></div>
+      <div class="rating-line"><span class="stars">★</span><strong>{{ "%.1f"|format(item['average_rating']) }}</strong><span class="subtle">({{ item['rating_count'] }} ratings)</span></div>
+      <div class="card-buttons"><a class="button primary small" href="{{ url_for('download', upload_id=item['id']) }}">Download</a>
+        {% if session.get('user_id') and not session.get('is_guest') %}
+        <form method="POST" action="{{ url_for('rate', upload_id=item['id']) }}" class="rate-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><select name="stars" aria-label="Rate {{ item['title'] }}"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><button class="button ghost small">Rate</button></form>
+        <form method="POST" action="{{ url_for('report', upload_id=item['id']) }}" class="report-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input name="reason" placeholder="Report reason" maxlength="300" required><button title="Report upload" class="icon-button">⚑</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% else %}<div class="empty-state"><div>🪐</div><h3>No uploads found</h3><p>Try another search or be the first to share something.</p></div>{% endif %}
+{% endblock %}

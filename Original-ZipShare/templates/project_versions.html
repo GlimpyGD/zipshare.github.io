@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Version History | ZipShare{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">PROJECT DETAILS</div>
+  <h1>{{ item['title'] }} <span class="gradient-text">Versions.</span></h1>
+  <p>Published by {{ item['username'] }}</p>
+</div>
+
+<div class="form-card wide">
+  <h2>Version history</h2>
+  {% for version in versions %}
+    <article class="project-item">
+      <h3>Version {{ version['version_number'] }}</h3>
+      <p>{{ version['notes'] or 'No release notes.' }}</p>
+      <p class="subtle">{{ version['created_at'] }}</p>
+      <p class="subtle">{{ version['size_bytes'] }} bytes</p>
+      <a class="button primary"
+         href="{{ url_for('zipshare_download_project_version',
+                          upload_id=item['id'],
+                          version_id=version['id']) }}">
+        Download this version
+      </a>
+    </article>
+    <hr>
+  {% else %}
+    <p>No versions have been recorded yet.</p>
+  {% endfor %}
+  <a class="button" href="{{ url_for('projects_page') }}">Back to projects</a>
+</div>
+{% endblock %}

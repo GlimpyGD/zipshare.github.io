@@ -1,0 +1,13 @@
+# A guide how to upload files
+
+# Step 1: Open ZipShare
+You need to sign in, create account or be a guest, note: guest cannot upload other files, only zip files.
+
+# Step 2: Uploading
+You need to click the Upload File button (or whatever), can chose files, put it inside there.
+
+# Step 3: Naming
+You need ti name your project, add a description.
+
+# Step 4: Waiting for moderation
+If the moderator declimes, check your file carefully or the mods made a mistake, if accepted then will be shown and can be downloaded.

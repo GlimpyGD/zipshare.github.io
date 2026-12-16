@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Moderation History{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+  <div class="eyebrow">ACCOUNT RECORDS</div>
+  <h1>Moderation <span class="gradient-text">History.</span></h1>
+  <p>@{{ target['username'] }}</p>
+</div>
+
+<div class="library-list">
+{% for event in events %}
+<article class="library-item">
+  <div>
+    <strong>{{ event['action']|upper }}</strong>
+    <p>By @{{ event['actor_name'] }}</p>
+    <small>{{ event['created_at'] }}</small>
+    {% if event['reason'] %}
+      <p>{{ event['reason'] }}</p>
+    {% endif %}
+    {% if event['expires_at'] %}
+      <small>Expires: {{ event['expires_at'] }}</small>
+    {% else %}
+      <small>No expiration recorded</small>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<p>No moderation history.</p>
+{% endfor %}
+</div>
+
+<a class="button ghost spaced" href="{{ url_for('admin_users') }}">
+  Back to user management
+</a>
+
+{% endblock %}

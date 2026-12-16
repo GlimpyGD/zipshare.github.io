@@ -1,167 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101522">
-<meta name="description" content="ZipShare Community — Made for creators. Share safely. Be kind.">
-<title>ZipShare — Creator Community</title>
-<link rel="icon" href="assets/default.svg">
-<link rel="stylesheet" href="assets/style.css">
-<style>
-:root {
-    color-scheme: dark;
-    --zs-bg: #101522;
-    --zs-panel: #192235;
-    --zs-text: #f3f6ff;
-    --zs-muted: #aab5ca;
-    --zs-blue: #55aaff;
-    --zs-purple: #a879ff;
-}
-body {
-    margin: 0;
-    background: var(--zs-bg);
-    color: var(--zs-text);
-    font-family: Arial, sans-serif;
-}
-.zs-wrap {
-    max-width: 1100px;
-    width: calc(100% - 36px);
-    margin: auto;
-}
-.zs-nav {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:22px 0;
-    border-bottom:1px solid #ffffff18;
-}
-.zs-logo {
-    font-size:25px;
-    font-weight:900;
-    letter-spacing:2px;
-}
-.zs-version {
-    color:#8fc5ff;
-    background:#55aaff20;
-    padding:7px 12px;
-    border-radius:20px;
-    font-size:12px;
-}
-.zs-hero {
-    padding:100px 0 75px;
-    text-align:center;
-}
-.zs-hero h1 {
-    font-size:clamp(38px, 8vw, 72px);
-    margin:0 0 20px;
-    background:linear-gradient(90deg,#55aaff,#a879ff);
-    color:transparent;
-    background-clip:text;
-}
-.zs-hero p {
-    color:var(--zs-muted);
-    font-size:18px;
-    line-height:1.7;
-}
-.zs-button {
-    display:inline-block;
-    background:linear-gradient(100deg,#398cff,#8755e9);
-    color:white;
-    text-decoration:none;
-    padding:13px 23px;
-    border-radius:9px;
-    font-weight:bold;
-    margin-top:18px;
-}
-.zs-section { padding:35px 0 65px; }
-.zs-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:17px;
-}
-.zs-card {
-    background:var(--zs-panel);
-    border:1px solid #ffffff15;
-    padding:23px;
-    border-radius:13px;
-}
-.zs-card h3 { margin-top:0; }
-.zs-card p { color:var(--zs-muted); line-height:1.6; }
-.zs-release {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    flex-wrap:wrap;
-}
-.zs-footer {
-    border-top:1px solid #ffffff18;
-    padding:30px 0;
-    color:var(--zs-muted);
-    text-align:center;
-}
-a { color:var(--zs-blue); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Explore · ZipShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-
-<header class="zs-wrap zs-nav">
-    <div class="zs-logo">ZIPSHARE</div>
-    <span class="zs-version">VERSION 1.2</span>
-</header>
-
-<main>
-<section class="zs-wrap zs-hero">
-    <h1>Share your creations.</h1>
-    <p>
-        Discover projects, games, tools and creations.
-        <br>
-        Welcome to the ZipShare Community.
-    </p>
-    <a class="zs-button" href="releases/">Explore releases</a>
-</section>
-
-<section class="zs-wrap zs-section">
-    <h2>Made for creators.</h2>
-    <div class="zs-grid">
-        <article class="zs-card">
-            <h3>🎮 Projects</h3>
-            <p>Discover games, applications, tools and creative projects.</p>
-        </article>
-        <article class="zs-card">
-            <h3>👥 Community</h3>
-            <p>A place for creators to share their work and connect.</p>
-        </article>
-        <article class="zs-card">
-            <h3>🛡️ Security</h3>
-            <p>Sharing safely and treating other creators with respect.</p>
-        </article>
-        <article class="zs-card">
-            <h3>🚀 Releases</h3>
-            <p>Follow ZipShare versions and official updates.</p>
-        </article>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">📦</span><span>Zip<span class="brand-glow">Share</span></span><small>COMMUNITY</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="/">Explore</a>
+      <a href="/settings">Customize</a>
+      
+        <a class="nav-cta" href="/auth">Login / Sign up</a>
+      
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="flash-stack">
+      
+        
+      
     </div>
+    
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE CREATOR COMMUNITY</div>
+    <h1>Find your next<br><span class="gradient-text">favorite creation.</span></h1>
+    <p>Discover games, projects, tools and creative files shared by the community.</p>
+    <div class="hero-actions"><a class="button primary" href="/auth">＋ Share something</a><a class="button ghost" href="#discover">Explore uploads ↓</a></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">📦</div><span class="float-tag tag-one">GAMES</span><span class="float-tag tag-two">CREATIONS</span><span class="float-tag tag-three">COMMUNITY</span></div>
 </section>
+<section id="discover" class="section-head"><div><div class="eyebrow">COMMUNITY LIBRARY</div><h2>Explore uploads</h2></div><span class="subtle">2 published</span></section>
+<form class="searchbar" method="GET" action="/"><span>⌕</span><input name="q" value="" placeholder="Search games, creators and files…"><button class="button primary">Search</button></form>
+<div class="category-row"><a class="category active" href="/?category=All&amp;q=">All</a><a class="category " href="/?category=Games&amp;q=">Games</a><a class="category " href="/?category=Tools&amp;q=">Tools</a><a class="category " href="/?category=Art&amp;q=">Art</a><a class="category " href="/?category=Mods&amp;q=">Mods</a><a class="category " href="/?category=Documents&amp;q=">Documents</a><a class="category " href="/?category=Other&amp;q=">Other</a></div>
 
-<section class="zs-wrap zs-section">
-    <div class="zs-card zs-release">
-        <div>
-            <h2>ZipShare v1.2</h2>
-            <p>The first public website edition.</p>
-        </div>
-        <a class="zs-button" href="releases/">Release notes</a>
+<div class="upload-grid">
+
+  <article class="upload-card">
+    <div class="thumb-wrap"><img src="/thumbs/264c107a7e0540c09907905a0b8f5414.png" alt="Thumbnail for Document"><span class="file-pill">ZIP</span></div>
+    <div class="upload-content"><div class="card-category">Documents</div><h3>Document</h3><p class="description">Document</p>
+      <div class="creator-line"><a href="/creator/test">@test</a><span>·</span><span>3 downloads</span></div>
+      <div class="rating-line"><span class="stars">★</span><strong>4.5</strong><span class="subtle">(2 ratings)</span></div>
+      <div class="card-buttons"><a class="button primary small" href="/download/3">Download</a>
+        
+      </div>
     </div>
-</section>
-</main>
+  </article>
 
-<footer class="zs-footer">
-    <div class="zs-wrap">
-        ZIPSHARE COMMUNITY<br>
-        Made for creators · Share safely · Be kind
-        <p>© ZipShare 2026</p>
+  <article class="upload-card">
+    <div class="thumb-wrap"><img src="/thumbs/4bf9fc9053fe438484b8bb493aa995cc.png" alt="Thumbnail for AuriPet"><span class="file-pill">APK</span></div>
+    <div class="upload-content"><div class="card-category">Tools</div><h3>AuriPet</h3><p class="description">Pet</p>
+      <div class="creator-line"><a href="/creator/test">@test</a><span>·</span><span>1 downloads</span></div>
+      <div class="rating-line"><span class="stars">★</span><strong>4.8</strong><span class="subtle">(4 ratings)</span></div>
+      <div class="card-buttons"><a class="button primary small" href="/download/2">Download</a>
+        
+      </div>
     </div>
-</footer>
+  </article>
 
+</div>
+
+
+  </main>
+  <footer class="footer"><span>ZIPSHARE V2</span><span>Made for creators · Share safely · Be kind</span></footer>
+
+  <script>
+    window.ZIPSHARE_SERVER_PREFS = {"accent": "#39e7ff", "contrast": "normal", "corners": "rounded", "density": "comfortable", "font": "normal", "motion": "normal", "theme": "dark"};
+  </script>
+
+  <script src="static/app.js"></script>
 </body>
 </html>

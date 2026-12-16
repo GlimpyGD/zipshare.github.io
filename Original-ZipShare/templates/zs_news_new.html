@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publish · ZipShare</title>
+<style>body{background:#090b18;color:#eee;font:16px Arial;padding:20px}main{max-width:600px;margin:auto}input,textarea{width:100%;padding:12px;margin:10px 0;background:#151a30;color:white;border:1px solid #47516d;border-radius:8px}textarea{min-height:180px}button{padding:13px;background:#8be9fd;border:0;border-radius:8px;font-weight:bold}</style></head><body><main>
+<h1>Publish News &amp; Alerts</h1><form method="post"><input type="hidden" name="_csrf" value="{{csrf_token()}}">
+<input name="title" maxlength="120" placeholder="Announcement title" required>
+<textarea name="body" maxlength="5000" placeholder="Write your announcement..." required></textarea>
+<button>Publish</button></form><p><a href="{{url_for('zs_news')}}">Cancel</a></p>
+</main></body></html>

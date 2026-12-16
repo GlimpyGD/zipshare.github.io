@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Customization{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div class="eyebrow">YOUR ZIPSHARE EXPERIENCE</div>
+  <h1>Customize <span class="gradient-text">ZipShare.</span></h1>
+  <p>Make the community feel like yours. Your preferences save automatically.</p>
+</section>
+
+<form id="customizationForm"
+      data-save-url="{{ url_for('save_settings') }}"
+      data-csrf="{{ csrf_token() }}">
+  <div class="settings-grid">
+    <div class="setting-card">
+      <label for="theme">Appearance</label>
+      <select id="theme" name="theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">Follow device</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="accent">Accent color</label>
+      <select id="accent" name="accent">
+        <option value="#39e7ff">Neon cyan</option>
+        <option value="#ff4fc8">Pink</option>
+        <option value="#9b70ff">Purple</option>
+        <option value="#398bff">Blue</option>
+        <option value="#4ee6a8">Green</option>
+        <option value="#ff647c">Red</option>
+        <option value="#ffd166">Gold</option>
+      </select>
+      <label for="customAccent">Custom color</label>
+      <input id="customAccent" type="color" value="#39e7ff">
+    </div>
+    <div class="setting-card">
+      <label for="font">Font size</label>
+      <select id="font" name="font">
+        <option value="small">Small</option>
+        <option value="normal">Normal</option>
+        <option value="large">Large</option>
+        <option value="xlarge">Extra large</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="density">Layout spacing</label>
+      <select id="density" name="density">
+        <option value="comfortable">Comfortable</option>
+        <option value="compact">Compact</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="corners">Corner style</label>
+      <select id="corners" name="corners">
+        <option value="rounded">Rounded</option>
+        <option value="square">Square</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="contrast">Contrast</label>
+      <select id="contrast" name="contrast">
+        <option value="normal">Normal</option>
+        <option value="high">High contrast</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="motion">Animations</label>
+      <select id="motion" name="motion">
+        <option value="normal">Normal</option>
+        <option value="reduced">Reduced motion</option>
+      </select>
+    </div>
+  </div>
+  <p id="settingsStatus" class="settings-status" role="status" aria-live="polite">
+    Changes save automatically.
+  </p>
+  <button type="button" class="button ghost" id="resetCustomization">
+    Reset to defaults
+  </button>
+</form>
+<script>
+(() => {
+  const select = document.getElementById("accent");
+  const picker = document.getElementById("customAccent");
+  if (!select || !picker) return;
+  picker.value = select.value;
+  select.addEventListener("change", () => {
+    picker.value = select.value;
+  });
+  picker.addEventListener("input", () => {
+    let option = [...select.options].find(o => o.value === picker.value);
+    if (!option) {
+      option = new Option("Custom color", picker.value);
+      select.add(option);
+    }
+    select.value = picker.value;
+    select.dispatchEvent(new Event("change", {bubbles:true}));
+  });
+})();
+</script>
+{% endblock %}

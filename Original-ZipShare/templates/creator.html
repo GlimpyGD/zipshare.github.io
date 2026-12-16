@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}@{{ creator['username'] }}
+{% if is_admin() and session.get('user_id') != creator['id'] and not is_protected_owner(creator['id']) %}
+<section class="form-card wide spaced">
+  <h2>🔐 Account moderation</h2>
+  <p>Manage this creator's account.</p>
+
+  <form method="POST" action="{{ url_for('account_moderation_action', user_id=creator['id']) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <label>Action</label>
+    <select name="action" required>
+      <option value="warn">Issue warning</option>
+      <option value="suspend">Suspend account</option>
+      <option value="ban">Ban account</option>
+      <option value="delete">Disable account</option>
+      {% if is_owner_admin() %}
+      <option value="promote">Grant administrator</option>
+      <option value="revoke_admin">Revoke administrator</option>
+      {% endif %}
+      <option value="unban">Remove ban</option>
+      <option value="unsuspend">Remove suspension</option>
+    </select>
+
+    <label>Duration</label>
+    <select name="duration">
+      <option value="1h">1 hour</option>
+      <option value="1d">1 day</option>
+      <option value="7d" selected>7 days</option>
+      <option value="30d">30 days</option>
+      <option value="90d">90 days</option>
+      <option value="permanent">Permanent</option>
+    </select>
+
+    <label>Reason</label>
+    <textarea name="reason" maxlength="300" rows="3"
+      placeholder="Explain the moderation decision..."></textarea>
+
+    <button class="button danger full" type="submit"
+      onclick="return confirm('Apply this account action?')">
+      Apply moderation action
+    </button>
+  </form>
+
+  <a class="button ghost full spaced"
+     href="{{ url_for('account_moderation_history', user_id=creator['id']) }}">
+    View moderation history
+  </a>
+</section>
+{% endif %}
+
+{% endblock %}
+{% block content %}
+<div class="creator-banner"><div class="creator-avatar">✦</div><div><div class="eyebrow">COMMUNITY CREATOR</div><h1>@{{ creator['username'] }}</h1><p>{{ creator['bio'] or 'Sharing creations with ZipShare.' }}</p></div></div>
+<h2 class="section-title">Published uploads</h2><div class="upload-grid">{% for item in items %}<article class="upload-card"><div class="thumb-wrap"><img src="{{ url_for('thumbs', filename=item['thumb_filename']) }}" alt=""><span class="file-pill">{{ item['file_kind']|upper }}</span></div><div class="upload-content"><h3>{{ item['title'] }}</h3><p class="description">{{ item['description'] }}</p><div class="rating-line">★ {{ "%.1f"|format(item['average_rating']) }} <span class="subtle">({{ item['rating_count'] }})</span></div><a class="button primary small" href="{{ url_for('download', upload_id=item['id']) }}">Download</a></div></article>{% else %}<p class="subtle">No public uploads yet.</p>{% endfor %}</div>
+{% endblock %}

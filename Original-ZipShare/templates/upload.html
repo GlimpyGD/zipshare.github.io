@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">SHARE WITH THE COMMUNITY</div><h1>Upload <span class="gradient-text">creations.</span></h1><p>Uploads are checked before they appear publicly. Nothing you upload is executed by ZipShare.</p></div>
+<div class="form-card wide">
+<form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Title</label><input name="title" maxlength="80" required placeholder="Give your upload a name">
+  <label>Description</label><textarea name="description" rows="3" maxlength="500" placeholder="Tell people what you made…"></textarea>
+  <label>Category</label><select name="category"><option>Games</option><option>Tools</option><option>Art</option><option>Mods</option><option>Documents</option>
+  <option value="Projects" {% if selected_category == 'Projects' %}selected{% endif %}>Projects</option>
+  <option value="Other" {% if selected_category != 'Projects' %}selected{% endif %}>Other</option></select>
+  <label>Files <span class="subtle">(up to 10 files, 80 MB each)</span></label><input type="file" name="files" multiple required><small>Guests may upload ZIP files only. Registered users can upload any file type. Uploads are checked before publication. ZipShare never executes uploaded files.</small>
+  <label>Thumbnail <span class="subtle">(optional)</span></label><input type="file" name="thumb_file" accept=".png,.jpg,.jpeg,.webp,.gif">
+  <div class="notice">🛡️ <strong>Automatic security checks:</strong> Files must pass antivirus scanning and applicable ZIP safety checks before publication. Uploads are rejected if scanning is unavailable.</div>
+  <button class="button primary full">Submit for security check</button>
+</form></div>
+{% endblock %}

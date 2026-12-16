@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Following | ZipShare{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">YOUR COMMUNITY</div>
+  <h1>Creators <span class="gradient-text">you follow.</span></h1>
+  <p>Discover the latest projects from creators you follow.</p>
+</div>
+
+<div class="form-card wide">
+  <h2>Following</h2>
+  {% if creators %}
+    {% for creator in creators %}
+      <p>
+        <a href="{{ url_for('creator', username=creator['username']) }}">
+          @{{ creator['username'] }}
+        </a>
+        · {{ creator['project_count'] }} projects
+      </p>
+    {% endfor %}
+  {% else %}
+    <p>You are not following any creators yet.</p>
+  {% endif %}
+</div>
+
+<div class="form-card wide">
+  <h2>Recent projects</h2>
+  {% if projects %}
+    {% for item in projects %}
+      <article class="project-item">
+        <h3>{{ item['title'] }}</h3>
+        <p>{{ item['description'] or 'No description provided.' }}</p>
+        <p class="subtle">
+          By <a href="{{ url_for('creator', username=item['username']) }}">
+            {{ item['username'] }}
+          </a>
+        </p>
+        <a class="button primary"
+           href="{{ url_for('download', upload_id=item['id']) }}">
+          Download project
+        </a>
+        <a class="button"
+           href="{{ url_for('zipshare_project_versions', upload_id=item['id']) }}">
+          Version history
+        </a>
+      </article>
+      <hr>
+    {% endfor %}
+  {% else %}
+    <p>No projects from followed creators yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

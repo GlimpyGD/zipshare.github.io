@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="auth-layout"><div class="auth-intro"><div class="eyebrow">YOUR CREATOR SPACE</div><h1>Make it.<br><span class="gradient-text">Share it.</span></h1><p>Join a friendly community for games, experiments, tools and creative projects.</p><div class="mini-stats"><span>🎮 Indie games</span><span>📦 Shared projects</span><span>🌈 Friendly creators</span></div></div>
+<div class="auth-card">
+  <div class="auth-tabs"><button class="tab active" data-tab="loginPanel">Log in</button><button class="tab" data-tab="registerPanel">Create account</button></div>
+  <form id="loginPanel" method="POST" action="{{ url_for('auth') }}" class="auth-panel"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="login"><label>Username or email</label><input name="username" required autocomplete="username"><label>Password</label><input type="password" name="password" required autocomplete="current-password"><button class="button primary full">Log in</button></form>
+  <p class="fine-print"><a href="{{ url_for('zs_forgot_password') }}">Forgot Password?</a></p>
+  <form id="registerPanel" method="POST" action="{{ url_for('auth') }}" class="auth-panel hidden"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="register"><label>Choose a username</label><input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username"><label>Email address</label><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><label>Create a password</label><input type="password" name="password" required minlength="8" autocomplete="new-password"><small>Use at least 8 characters. Never reuse an important password.</small><button class="button primary full">Create my account</button></form>
+  <div class="auth-divider"><span>or</span></div><form method="POST" action="{{ url_for('guest_login') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button guest full">Continue as Guest</button></form><p class="fine-print">Guests can browse, download and upload basic ZIP archives. Account-only features are locked.</p>
+</div></div>
+{% endblock %}

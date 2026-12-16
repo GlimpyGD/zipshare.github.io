@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}ZipShare Moderation
+{% if is_admin() %}
+<div class="form-card wide spaced">
+  <h2>Account administration</h2>
+  <p>Manage user accounts, restrictions and administrator roles.</p>
+  <a class="button primary"
+     href="{{ url_for('admin_users') }}">Open User Management</a>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">ZIPSHARE COMMUNITY CONTROL ROOM</div>
+  <h1>Moderation <span class="gradient-text">Center.</span></h1>
+  <p>Review submitted games, ZIP files, apps and other uploads.</p>
+</div>
+
+<h2 class="section-title">Previously quarantined uploads ({{ quarantined|length }})</h2>
+
+<div class="library-list">
+{% for item in quarantined %}
+<article class="library-item">
+  <div>
+    <strong>{{ item['title'] }}</strong>
+    <p>@{{ item['username'] }} · {{ item['original_zip_name'] }}</p>
+    <span class="status quarantined">QUARANTINED</span>
+    <small>{{ item['scan_note'] }}</small>
+  </div>
+
+  <div class="admin-actions">
+    <form method="POST" action="{{ url_for('admin_review', upload_id=item['id']) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="approve">
+      <button class="button primary small" type="submit">Accept</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('admin_review', upload_id=item['id']) }}"
+          onsubmit="return confirm('Decline this submission?')">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="reject">
+      <button class="button danger small" type="submit">Decline</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p class="subtle">No submissions waiting for review.</p>
+{% endfor %}
+</div>
+
+<h2 class="section-title spaced">Open upload reports ({{ reports|length }})</h2>
+<div class="library-list">
+{% for report in reports %}
+<article class="library-item">
+  <div>
+    <strong>{{ report['title'] }}</strong>
+    <p>Reported by @{{ report['reporter'] }} · {{ report['created_at'] }}</p>
+    <small>{{ report['reason'] }}</small>
+  </div>
+  <form method="POST" action="{{ url_for('close_report', report_id=report['id']) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="button ghost small">Mark reviewed</button>
+  </form>
+</article>
+{% else %}
+<p class="subtle">No open upload reports.</p>
+{% endfor %}
+</div>
+
+<h2 class="section-title spaced">Chat reports ({{ chat_reports|length }})</h2>
+<div class="library-list">
+{% for report in chat_reports %}
+<article class="library-item">
+  <div>
+    <strong>Reported by @{{ report['reporter'] }}</strong>
+    <p>{{ report['message'] }}</p>
+    <small>{{ report['reason'] }}</small>
+  </div>
+  <form method="POST" action="{{ url_for('close_chat_report', report_id=report['id']) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="button ghost small">Mark reviewed</button>
+  </form>
+</article>
+{% else %}
+<p class="subtle">No open chat reports.</p>
+{% endfor %}
+</div>
+
+<h2 class="section-title spaced">Published uploads ({{ published|length }})</h2>
+<div class="library-list">
+{% for item in published %}
+<article class="library-item">
+  <div>
+    <strong>{{ item['title'] }}</strong>
+    <p>@{{ item['username'] }} · {{ item['original_zip_name'] }}</p>
+  </div>
+  <form method="POST" action="{{ url_for('moderator_remove_upload', upload_id=item['id']) }}"
+        onsubmit="return confirm('Remove this published upload?')">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="button danger small">Remove upload</button>
+  </form>
+</article>
+{% else %}
+<p class="subtle">No published uploads.</p>
+{% endfor %}
+</div>
+{% endblock %}

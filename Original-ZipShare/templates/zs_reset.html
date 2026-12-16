@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reset password · ZipShare</title>
+<style>body{background:#090b18;color:#eee;font:16px Arial;padding:25px}main{max-width:430px;margin:35px auto;background:#151a30;padding:24px;border-radius:15px}input{width:100%;padding:13px;margin:12px 0;background:#090f20;color:white;border:1px solid #47516d;border-radius:8px}button{padding:13px;width:100%;background:#8be9fd;border:0;border-radius:8px;font-weight:bold}a{color:#8be9fd}</style></head><body><main>
+<h1>Choose a new password</h1><p>Use at least 8 characters.</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<p>{{message}}</p>{% endfor %}{% endwith %}
+<form method="post"><input type="hidden" name="_csrf" value="{{csrf_token()}}"><input type="password" name="password" placeholder="New password" minlength="8" required><input type="password" name="confirm_password" placeholder="Confirm password" minlength="8" required><button>Update password</button></form>
+</main></body></html>

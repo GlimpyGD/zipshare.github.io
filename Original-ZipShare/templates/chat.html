@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Community Chat{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div class="eyebrow">ZIPSHARE COMMUNITY</div>
+  <h1>Community <span class="gradient-text">chat.</span></h1>
+  <p>Keep it friendly and respectful. Messages are automatically filtered.</p>
+</div>
+<section class="card">
+<form method="POST" action="{{ url_for('chat') }}">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<textarea name="message" maxlength="500" required rows="3" placeholder="Write a message..."></textarea>
+<button class="button primary">Send message</button>
+</form>
+</section>
+<h2 class="section-title spaced">Latest messages</h2>
+<div class="library-list">
+{% for item in messages %}
+<article class="library-item">
+<div><strong>@{{ item['username'] }}</strong><small>{{ item['created_at'] }}</small><p>{{ item['message'] }}</p></div>
+{% if is_moderator() %}
+<form method="POST" action="{{ url_for('delete_chat_message', message_id=item['id']) }}">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button danger small">Remove</button>
+</form>
+{% elif item['user_id'] != session.get('user_id') %}
+<form method="POST" action="{{ url_for('report_chat_message', message_id=item['id']) }}">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="button ghost small">Report</button>
+</form>
+{% endif %}
+</article>
+{% else %}<p class="subtle">No messages yet.</p>{% endfor %}
+</div>
+{% endblock %}

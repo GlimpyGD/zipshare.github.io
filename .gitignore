@@ -1,6 +1,36 @@
-*
-!docs/
-!docs/**
-!README.md
-!.gitignore
-!RELEASE_NOTES.md
+# Secrets
+.env
+.env.*
+!.env.example
+.secret_key
+**/.secret_key
+*_token.json
+**/*_token.json
+google_oauth_client.json
+**/google_oauth_client.json
+
+# Private databases and user data
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+uploads/
+**/uploads/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Git
+.git/
+
+# Backups
+*backup*
+*backup*/
+
+# Local temporary files
+ubprocess
+ys.exit(1)
+*.before*
+*.backup*

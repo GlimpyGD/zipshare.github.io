@@ -1,0 +1,8 @@
+# Welcome to ZipShare!
+ZipShare is an online website where you can upload files, the admins can accept or declime your request of the downloaded file you made.
+
+# Accounts
+You can choose between Guest, Log In and Create Account.
+
+# Explore
+You can explore player's, if the player misbehaves, then they will result in a suspension!

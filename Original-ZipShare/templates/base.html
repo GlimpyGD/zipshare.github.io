@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>{% block title %}ZipShare{% endblock %} · ZipShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">📦</span><span>Zip<span class="brand-glow">Share</span></span><small>COMMUNITY</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="{{ url_for('index') }}">Explore</a>
+      <a href="{{ url_for('settings') }}">Customize</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('upload') }}">Upload</a>
+        {% if not session.get('is_guest') %}<a href="{{ url_for('library') }}">My Library</a><a href="{{ url_for('profile') }}">Profile</a><a href="{{ url_for('chat') }}">Chat</a>{% endif %}
+
+        {% if is_owner_admin() %}
+        <a href="{{ url_for('admin_users') }}" class="admin-link">User Management</a>
+        {% endif %}
+        {% if is_moderator() %}
+        <a href="{{ url_for('admin') }}" class="admin-link">Moderation</a>
+        {% endif %}
+        <span class="user-chip">{{ session.get('username') }}</span>
+        <a href="{{ url_for('logout') }}" class="nav-logout">Log out</a>
+      {% else %}
+        <a class="nav-cta" href="{{ url_for('auth') }}">Login / Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="flash-stack">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer"><span>ZIPSHARE V2</span><span>Made for creators · Share safely · Be kind</span></footer>
+
+  <script>
+    window.ZIPSHARE_SERVER_PREFS = {{ zipshare_server_preferences|tojson }};
+  </script>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

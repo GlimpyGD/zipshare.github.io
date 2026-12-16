@@ -1,0 +1,15 @@
+# 🛡️ ZipShare — Reports & Community Safety
+ZipShare wants to provide a safe and friendly environment for everyone!
+
+# 1. Reporting files 🚩 (may come at third patch)
+# You can report files that:
+Contain harmful or inappropriate content.
+Include suspicious or misleading downloads.
+# Violate ZipShare rules.
+Contain content uploaded without permission.
+
+# How to report:
+Find the file.
+Click the Report button.
+Select a reason.
+Submit your report.
