@@ -1,0 +1,6 @@
+*
+!docs/
+!docs/**
+!README.md
+!.gitignore
+!RELEASE_NOTES.md

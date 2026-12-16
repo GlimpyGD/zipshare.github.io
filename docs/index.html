@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="ZipShare Community — Made for creators. Share safely. Be kind.">
+<title>ZipShare — Creator Community</title>
+<link rel="icon" href="assets/default.svg">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root {
+    color-scheme: dark;
+    --zs-bg: #101522;
+    --zs-panel: #192235;
+    --zs-text: #f3f6ff;
+    --zs-muted: #aab5ca;
+    --zs-blue: #55aaff;
+    --zs-purple: #a879ff;
+}
+body {
+    margin: 0;
+    background: var(--zs-bg);
+    color: var(--zs-text);
+    font-family: Arial, sans-serif;
+}
+.zs-wrap {
+    max-width: 1100px;
+    width: calc(100% - 36px);
+    margin: auto;
+}
+.zs-nav {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0;
+    border-bottom:1px solid #ffffff18;
+}
+.zs-logo {
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+.zs-version {
+    color:#8fc5ff;
+    background:#55aaff20;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+.zs-hero {
+    padding:100px 0 75px;
+    text-align:center;
+}
+.zs-hero h1 {
+    font-size:clamp(38px, 8vw, 72px);
+    margin:0 0 20px;
+    background:linear-gradient(90deg,#55aaff,#a879ff);
+    color:transparent;
+    background-clip:text;
+}
+.zs-hero p {
+    color:var(--zs-muted);
+    font-size:18px;
+    line-height:1.7;
+}
+.zs-button {
+    display:inline-block;
+    background:linear-gradient(100deg,#398cff,#8755e9);
+    color:white;
+    text-decoration:none;
+    padding:13px 23px;
+    border-radius:9px;
+    font-weight:bold;
+    margin-top:18px;
+}
+.zs-section { padding:35px 0 65px; }
+.zs-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:17px;
+}
+.zs-card {
+    background:var(--zs-panel);
+    border:1px solid #ffffff15;
+    padding:23px;
+    border-radius:13px;
+}
+.zs-card h3 { margin-top:0; }
+.zs-card p { color:var(--zs-muted); line-height:1.6; }
+.zs-release {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.zs-footer {
+    border-top:1px solid #ffffff18;
+    padding:30px 0;
+    color:var(--zs-muted);
+    text-align:center;
+}
+a { color:var(--zs-blue); }
+</style>
+</head>
+<body>
+
+<header class="zs-wrap zs-nav">
+    <div class="zs-logo">ZIPSHARE</div>
+    <span class="zs-version">VERSION 1.2</span>
+</header>
+
+<main>
+<section class="zs-wrap zs-hero">
+    <h1>Share your creations.</h1>
+    <p>
+        Discover projects, games, tools and creations.
+        <br>
+        Welcome to the ZipShare Community.
+    </p>
+    <a class="zs-button" href="releases/">Explore releases</a>
+</section>
+
+<section class="zs-wrap zs-section">
+    <h2>Made for creators.</h2>
+    <div class="zs-grid">
+        <article class="zs-card">
+            <h3>🎮 Projects</h3>
+            <p>Discover games, applications, tools and creative projects.</p>
+        </article>
+        <article class="zs-card">
+            <h3>👥 Community</h3>
+            <p>A place for creators to share their work and connect.</p>
+        </article>
+        <article class="zs-card">
+            <h3>🛡️ Security</h3>
+            <p>Sharing safely and treating other creators with respect.</p>
+        </article>
+        <article class="zs-card">
+            <h3>🚀 Releases</h3>
+            <p>Follow ZipShare versions and official updates.</p>
+        </article>
+    </div>
+</section>
+
+<section class="zs-wrap zs-section">
+    <div class="zs-card zs-release">
+        <div>
+            <h2>ZipShare v1.2</h2>
+            <p>The first public website edition.</p>
+        </div>
+        <a class="zs-button" href="releases/">Release notes</a>
+    </div>
+</section>
+</main>
+
+<footer class="zs-footer">
+    <div class="zs-wrap">
+        ZIPSHARE COMMUNITY<br>
+        Made for creators · Share safely · Be kind
+        <p>© ZipShare 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>
